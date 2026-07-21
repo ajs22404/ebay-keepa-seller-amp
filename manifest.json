@@ -1,8 +1,1 @@
-{
-  "name": "ATLAS Flip",
-  "short_name": "ATLAS Flip",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f3f0e9",
-  "theme_color": "#176b45"
-}
+{"name":"FLIP COMMAND","short_name":"FLIP CMD","start_url":"./","display":"standalone","background_color":"#0a0b0a","theme_color":"#0a0b0a","description":"Fast eBay sourcing profit and demand command center"}
