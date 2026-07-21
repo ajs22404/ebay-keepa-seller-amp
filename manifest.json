@@ -1,0 +1,8 @@
+{
+  "name": "ATLAS Flip",
+  "short_name": "ATLAS Flip",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f0e9",
+  "theme_color": "#176b45"
+}

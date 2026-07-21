@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#176b45">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>ATLAS Flip</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="shell">
+      <header>
+        <div><p class="eyebrow">POKÉMON FLIP ANALYZER</p><h1>ATLAS <span>Flip</span></h1></div>
+        <button class="reset" id="reset">Reset</button>
+      </header>
+
+      <section class="verdict" id="verdict">
+        <div class="verdict-mark" id="verdictMark">✓</div>
+        <div><p class="eyebrow">FINAL DECISION</p><h2 id="verdictTitle">GOOD FLIP</h2><p id="verdictText"></p></div>
+      </section>
+
+      <section class="signals" aria-label="Deal checks">
+        <article class="signal" id="profitSignal"><div class="signal-top"><span class="light"></span><small>PASS</small></div><h3>Profitability</h3><strong id="roiValue"></strong><p id="profitRule"></p></article>
+        <article class="signal" id="demandSignal"><div class="signal-top"><span class="light"></span><small>PASS</small></div><h3>Monthly demand</h3><strong id="demandValue"></strong><p id="demandRule"></p></article>
+        <article class="signal" id="sellSignal"><div class="signal-top"><span class="light"></span><small>PASS</small></div><h3>Sell-through</h3><strong id="sellValue"></strong><p id="sellRule"></p></article>
+      </section>
+
+      <section class="result-grid">
+        <article class="metric"><small>Profit before tax</small><strong id="preTax"></strong><span>after every selling cost</span></article>
+        <article class="metric"><small>Tax reserve</small><strong id="taxReserveResult"></strong><span id="taxReserveCaption"></span></article>
+        <article class="metric featured"><small>Profit after tax</small><strong id="afterTax"></strong><span id="margin"></span></article>
+        <article class="metric"><small>Maximum buy price</small><strong id="maxBuy"></strong><span>to hit your ROI target</span></article>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><div><p class="eyebrow">MONEY IN</p><h2>Buy & sale</h2></div><span class="section-number">01</span></div>
+        <div class="fields">
+          <label class="field"><span>Predicted sale price</span><div class="input-wrap"><b>$</b><input id="salePrice" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Card purchase price</span><div class="input-wrap"><b>$</b><input id="buyPrice" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Sales tax paid when buying</span><div class="input-wrap"><b>$</b><input id="buyTax" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Shipping paid when buying</span><div class="input-wrap"><b>$</b><input id="inboundShipping" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Shipping charged to buyer</span><div class="input-wrap"><b>$</b><input id="buyerShipping" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Your shipping-label cost</span><div class="input-wrap"><b>$</b><input id="shippingLabel" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Packaging</span><div class="input-wrap"><b>$</b><input id="packaging" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Grading cost</span><div class="input-wrap"><b>$</b><input id="grading" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Other costs</span><div class="input-wrap"><b>$</b><input id="otherCosts" type="number" min="0" step=".01"></div></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><div><p class="eyebrow">MARKET CHECK</p><h2>Demand & competition</h2></div><span class="section-number">02</span></div>
+        <div class="fields">
+          <label class="field"><span>Sold in last 90 days</span><div class="input-wrap"><input id="sold90" type="number" min="0" step="1"></div></label>
+          <label class="field"><span>Currently active listings</span><div class="input-wrap"><input id="activeListings" type="number" min="0" step="1"></div></label>
+          <label class="field"><span>Average sold price</span><div class="input-wrap"><b>$</b><input id="averageSold" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Lowest recent sold</span><div class="input-wrap"><b>$</b><input id="lowSold" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Highest recent sold</span><div class="input-wrap"><b>$</b><input id="highSold" type="number" min="0" step=".01"></div></label>
+        </div>
+        <div class="price-note" id="priceNote"><strong id="priceTitle"></strong><span id="priceText"></span></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><div><p class="eyebrow">YOUR RULES</p><h2>Fees & green-light settings</h2></div><span class="section-number">03</span></div>
+        <div class="fields">
+          <label class="field"><span>Estimated buyer sales tax</span><div class="input-wrap"><input id="buyerTaxRate" type="number" min="0" step=".1"><b>%</b></div></label>
+          <label class="field"><span>Income-tax reserve</span><div class="input-wrap"><input id="taxReserve" type="number" min="0" max="60" step="1"><b>%</b></div></label>
+          <label class="field"><span>Required after-tax ROI</span><div class="input-wrap"><input id="roiTarget" type="number" min="0" step="1"><b>%</b></div></label>
+          <label class="field"><span>Minimum after-tax profit</span><div class="input-wrap"><b>$</b><input id="minimumProfit" type="number" min="0" step=".01"></div></label>
+          <label class="field"><span>Required monthly sales</span><div class="input-wrap"><input id="monthlySalesTarget" type="number" min="0" step="1"></div></label>
+          <label class="field"><span>Required sell-through</span><div class="input-wrap"><input id="sellThroughTarget" type="number" min="0" step="1"><b>%</b></div></label>
+        </div>
+        <label class="toggle-row"><div><strong>Promoted listing</strong><span>Include an advertising fee in the calculation</span></div><input id="promoted" type="checkbox"></label>
+        <div class="promoted-field" id="promotedField">
+          <label class="field"><span>Promoted listing rate</span><div class="input-wrap"><input id="promotedRate" type="number" min="0" step=".1"><b>%</b></div></label>
+        </div>
+      </section>
+
+      <section class="panel breakdown">
+        <div class="section-title"><div><p class="eyebrow">FULL MATH</p><h2>Where the money goes</h2></div><span class="section-number">04</span></div>
+        <dl>
+          <div><dt>Total cash invested</dt><dd id="invested"></dd></div>
+          <div><dt>Estimated buyer tax</dt><dd id="buyerTaxResult"></dd></div>
+          <div><dt>eBay final-value fee</dt><dd id="ebayFeeResult"></dd></div>
+          <div><dt>Promoted-listing fee</dt><dd id="promotedFeeResult"></dd></div>
+          <div><dt>Shipping label</dt><dd id="shippingResult"></dd></div>
+          <div><dt>Break-even sale price</dt><dd id="breakEven"></dd></div>
+        </dl>
+        <p class="fine-print">Uses the standard U.S. trading-card fee of 13.25% up to $7,500, 2.35% above that, plus the per-order fee. Buyer tax is estimated because the exact amount depends on the buyer’s location. This is a sourcing estimate, not tax advice.</p>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
